@@ -1,0 +1,47 @@
+name: diary
+
+on:
+  push:
+    branches: [main]
+    paths: ["diary/**", ".github/workflows/diary.yml"]
+  schedule:
+    - cron: "41 6,11,16,20 * * *"
+    - cron: "13 22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: diary
+
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: gh-pages
+          path: site
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Note the new bugs
+        env:
+          OWNER: ${{ github.repository_owner }}
+          OWNER_ID: ${{ github.repository_owner_id }}
+        run: |
+          git -C site config user.name "$OWNER"
+          git -C site config user.email "$OWNER_ID+$OWNER@users.noreply.github.com"
+          python -m diary site
+      - name: Publish
+        working-directory: site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(git rev-list --count origin/gh-pages..HEAD)" = 0 ]; then exit 0; fi
+          git push --quiet origin HEAD:gh-pages || { git pull --quiet --rebase origin gh-pages && git push --quiet origin HEAD:gh-pages; }
+          gh api --silent --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
