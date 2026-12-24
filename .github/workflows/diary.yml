@@ -11,7 +11,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
 
 concurrency:
   group: diary
@@ -39,9 +38,4 @@ jobs:
           python -m diary site
       - name: Publish
         working-directory: site
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if [ "$(git rev-list --count origin/gh-pages..HEAD)" = 0 ]; then exit 0; fi
-          git push --quiet origin HEAD:gh-pages || { git pull --quiet --rebase origin gh-pages && git push --quiet origin HEAD:gh-pages; }
-          gh api --silent --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+        run: git push --quiet origin HEAD:gh-pages || { git pull --quiet --rebase origin gh-pages && git push --quiet origin HEAD:gh-pages; }
