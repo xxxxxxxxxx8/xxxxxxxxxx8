@@ -39,6 +39,10 @@ HANDLED = re.compile(r"\b(?:the manipulation|such manipulation|this manipulation
 IN_FILE = re.compile(r"\bof the file (?P<file>[^\s,;]+?)[.,;]?(?=\s|$)")
 
 
+AFFECTED = re.compile(r"\b(?:This issue affects|affecting) [^:]{2,140}: (?:from \S+ )?(?P<how>through|before) (?:<=? ?)?(?P<last>[\w.+-]*\d[\w+-]*(?:\.[\w+-]+)*)")
+NAMES_THE_WEAKNESS = re.compile(r"^(improper|missing|incorrect|unrestricted|deserialization|authentication|authorization|exposure|use of|server-side|cross-site|insertion|path traversal|external|unauthenticated|sql injection|broken|insecure)\b[^.]*? (vulnerability )?in ", re.I)
+
+
 def weakness(numbers: list[str]) -> str | None:
     known = [int(number.removeprefix("CWE-")) for number in numbers]
     return next((words for number, words in WEAKNESSES.items() if number in known), None)
@@ -86,11 +90,17 @@ def _sentences(text: str) -> list[str]:
     return [part for part in re.split(r"(?<=[a-z0-9)\"'\]][.!?])\s+(?=[A-Z(\"'*])", text) if part]
 
 
-def short(text: str, name: str | None = None) -> str:
+def versions(text: str) -> str | None:
+    affected = AFFECTED.search(text)
+    return f"versions {'before' if affected['how'] == 'before' else 'up to'} {affected['last']}" if affected else None
+
+
+def short(text: str, name: str | None = None, kind: str | None = None) -> str:
     """The point of a description, without the phrases that every entry repeats."""
     text = re.sub(r"\*\*\s*(DISPUTED|UNSUPPORTED WHEN ASSIGNED)\s*\*\*\s*", "", " ".join(text.split()))
     text = re.sub(r"(?<=[a-z\d)])\.(?=(This|The|An?|It|In) )", ". ", text)
     text = re.sub(r"https?://(www\.)?([^\s/]+)\S*", r"\2", text)
+    since = versions(text)
     if handled := HANDLED.search(text):
         file, name_of = IN_FILE.search(text), handled["name"]
         place = f"{file['file']}" if file else None
@@ -98,11 +108,17 @@ def short(text: str, name: str | None = None) -> str:
         result = re.sub(r"\b[a-z]+\b", lambda found: ACRONYMS.get(found[0], found[0]), handled["what"].strip())
         text = f"{subject} leads to {result}."
     elif (fixed := re.match(r"^.{0,220}?vulnerability in (?P<where>.+?)(?: that| which|, which)? allows (?P<what>.+?)\.(?=\s|$)", text)) and (name or " contain" not in text[:fixed.start("where")]):
-        text = f"{fixed['where'][0].upper()}{fixed['where'][1:]} allows {fixed['what']}."
+        what = fixed["what"].rstrip(".")
+        if since and name and kind and what.lower() == kind.lower():
+            text = f"{since[0].upper()}{since[1:]}."
+        else:
+            text = f"{fixed['where'][0].upper()}{fixed['where'][1:]} allows {what}" + (f", {since}" if since else "") + "."
     else:
         kept = [part for part in _sentences(text) if not NOISE.match(part)]
         while name and len(kept) > 1 and (FOUND_IN.match(kept[0]) or ABOUT.match(kept[0])):
             kept = kept[1:]
+        if since and name and kind and len(kept) == 1 and NAMES_THE_WEAKNESS.match(kept[0]):
+            kept = [f"{since[0].upper()}{since[1:]}."]
         text = " ".join(kept or _sentences(text))
     text = text.strip()
     if len(text) > LONGEST:
@@ -123,7 +139,7 @@ def plain(text: str) -> str:
 def line(bug: dict) -> str:
     name, kind = product(bug["cpe"]) or mentioned(bug["text"]), weakness(bug["cwe"])
     what = ", ".join(part for part in (name, kind) if part)
-    text = f"{bug['title'].removesuffix(' Vulnerability')}." if bug.get("title") else short(bug["text"], name)
+    text = f"{bug['title'].removesuffix(' Vulnerability')}." if bug.get("title") else short(bug["text"], name, kind)
     score = f"{bug['score']:.1f}" if bug["score"] else "unrated"
     return f"- **{score}** [{bug['id']}](https://nvd.nist.gov/vuln/detail/{bug['id']}): " + (f"{plain(what)}. " if what else "") + plain(text) + (" *Used in attacks.*" if bug.get("exploited") else "")
 
