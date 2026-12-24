@@ -7,6 +7,11 @@ I'm a bug hunter and penetration tester. I go through software the way that beet
 
 ## Open these in your browser
 
+<a href="https://xxxxxxxxxx8.github.io/EviForGe/"><picture><source media="(prefers-color-scheme: dark)" srcset="pictures/eviforge-dark.webp"><img width="100%" src="pictures/eviforge-light.webp" alt="A case called The invoice that came at night, with three pieces of evidence and their hashes."></picture></a>
+
+**EviForge** is a workspace for digital forensics. It keeps a verified copy of every file, writes down who touched it, and only examines the copy. A small invented case is waiting for you: an invoice, a late click and a bakery that should have gone to bed.<br>
+[Open the case](https://xxxxxxxxxx8.github.io/EviForGe/) or [read the code](https://github.com/xxxxxxxxxx8/EviForGe)
+
 <table>
   <tr>
     <td width="50%" valign="top">
@@ -30,29 +35,38 @@ I'm a bug hunter and penetration tester. I go through software the way that beet
       <a href="https://xxxxxxxxxx8.github.io/cub3d/">Walk around</a> or <a href="https://github.com/xxxxxxxxxx8/cub3d">read the code</a>
     </td>
     <td width="50%" valign="top">
+      <a href="https://radians-and-pi-visualized-for-cub3.vercel.app/"><img src="pictures/raycasting.png" alt="A map from above with one red ray, next to the 3D view it draws."></a><br>
+      <b>Raycasting, explained</b><br>
+      The maths behind cub3d in sixteen short lessons, with a playground.<br>
+      <a href="https://radians-and-pi-visualized-for-cub3.vercel.app/">Start the lessons</a> or <a href="https://github.com/xxxxxxxxxx8/radians-and-pi-visualized-for-cub3D">read the code</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
       <a href="https://xxxxxxxxxx8.github.io/1337-so_long/"><img src="pictures/so_long.gif" alt="A yellow character collects cherries in a blue maze."></a><br>
       <b>so_long</b><br>
       A small maze game in C. Collect everything, then find the door.<br>
       <a href="https://xxxxxxxxxx8.github.io/1337-so_long/">Play it</a> or <a href="https://github.com/xxxxxxxxxx8/1337-so_long">read the code</a>
     </td>
+    <td width="50%" valign="top">
+      <a href="https://xxxxxxxxxx8.github.io/push_swap/"><img src="pictures/push_swap.webp" alt="A hundred coloured bars move between two piles until they form a pyramid."></a><br>
+      <b>push_swap</b><br>
+      Sorts numbers in C with nothing but two stacks. Watch every move.<br>
+      <a href="https://xxxxxxxxxx8.github.io/push_swap/">Watch it sort</a> or <a href="https://github.com/xxxxxxxxxx8/push_swap">read the code</a>
+    </td>
   </tr>
 </table>
 
-## Run this one on your own machine
-
-<a href="https://github.com/xxxxxxxxxx8/EviForGe"><img width="100%" src="pictures/eviforge.png" alt="Three pieces of evidence in a case, each with its hash."></a>
-
-[EviForge](https://github.com/xxxxxxxxxx8/EviForGe) is a workspace for digital forensics. It keeps a verified copy of every file you give it, writes down who touched it, and only runs its analysis on the copy.
-
 ## More code
 
+- [challenge-lab](https://github.com/xxxxxxxxxx8/challenge-lab) has two capture-the-flag challenges. In one of them a hospital's server has died, and its disk is all you get.
 - [ft_irc](https://github.com/xxxxxxxxxx8/ft_irc) is a chat server in C++98 that ordinary IRC clients can join. Made by three.
 - [Minishell](https://github.com/xxxxxxxxxx8/Minishell_vtree) is a small Unix shell with pipes, redirections and variables. Made by two.
 - [Inception](https://github.com/xxxxxxxxxx8/Inception_1337) is a WordPress site spread over eight Docker containers, each with its own Dockerfile.
 - [minitalk](https://github.com/xxxxxxxxxx8/minitalk) sends text between two programs with nothing but Unix signals, one bit at a time.
 - [Philosophers](https://github.com/xxxxxxxxxx8/42-Philosophers) seats threads around a table and tries not to let any of them starve.
-- [push_swap](https://github.com/xxxxxxxxxx8/push_swap) sorts numbers with two stacks and a short list of allowed moves.
 - [assembly-journey](https://github.com/xxxxxxxxxx8/assembly-journey) goes from the first register to a small web server in x86-64 assembly.
+- [libft](https://github.com/xxxxxxxxxx8/LIBFT), [printf](https://github.com/xxxxxxxxxx8/printf) and [get_next_line](https://github.com/xxxxxxxxxx8/get_next_line) are the small C pieces the bigger projects stand on.
 
 ## Where to learn this
 
