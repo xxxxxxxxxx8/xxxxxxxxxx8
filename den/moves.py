@@ -51,7 +51,7 @@ def poses(values, slack):
     """Drops every pose that a straight line between its neighbours already gives. Fast movement may be less exact."""
     x = values.reshape(len(values), -1)
     speed = np.abs(np.gradient(x, axis=0)).max(1) if len(x) > 1 else np.zeros(1)
-    allowed, keep, todo = slack + .12 * speed, {0, len(x) - 1}, [(0, len(x) - 1)]
+    allowed, keep, todo = slack + .2 * speed, {0, len(x) - 1}, [(0, len(x) - 1)]
     while todo:
         a, b = todo.pop()
         if b - a > 1:
@@ -76,7 +76,7 @@ def track(attribute, moments, values, write, slack, **timing):
     return tag('animate', attributeName=attribute, values=';'.join(texts), keyTimes=times, **timing)
 
 
-def cycle(shape, moments, slack=.4):
+def cycle(shape, moments, slack=.8):
     """A shape that repeats the same movement for ever."""
     motion = track('d', moments, shape['at'] * GRAIN, lambda p: path(p, shape['sizes'], 'line' not in shape), slack * GRAIN,
                    dur=f'{short(moments[-1] - moments[0], 3)}s', repeatCount='indefinite')
@@ -88,7 +88,7 @@ def spans(shown):
     return [(a, b - 1) for a, b in zip(edges[::2], edges[1::2])]
 
 
-def once(shape, moments, slack=.6):
+def once(shape, moments, slack=1.2):
     """A shape that exists only while it is in view. Between those spans it has no outline, so nothing is painted."""
     parts = ''
     for a, b in spans(shape['shown']):
