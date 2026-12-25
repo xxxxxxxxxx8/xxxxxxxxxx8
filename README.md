@@ -7,7 +7,10 @@ I'm a bug hunter and penetration tester. I go through software one tile at a tim
 
 **[Sit down at the computer](https://xxxxxxxxxx8.github.io/xxxxxxxxxx8/)** to look around in the room above. Behind the monitor are my projects, a field guide to six web bugs, a terminal, and a diary of [real critical bugs](https://github.com/xxxxxxxxxx8/xxxxxxxxxx8/tree/gh-pages#readme), one page for every day since 2023.
 
-## Open these in your browser
+<details>
+<summary><h2>My 17 projects</h2></summary>
+
+### Open these in your browser
 
 <a href="https://xxxxxxxxxx8.github.io/EviForGe/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/xxxxxxxxxx8/xxxxxxxxxx8/main/pictures/eviforge-dark.webp"><img width="100%" src="https://raw.githubusercontent.com/xxxxxxxxxx8/xxxxxxxxxx8/main/pictures/eviforge-light.webp" alt="A case called The invoice that came at night, with six exhibits, a time scale and twelve findings."></picture></a>
 
@@ -59,7 +62,7 @@ I'm a bug hunter and penetration tester. I go through software one tile at a tim
   </tr>
 </table>
 
-## More code
+### More code
 
 <table>
   <tr>
@@ -134,6 +137,10 @@ I'm a bug hunter and penetration tester. I go through software one tile at a tim
   </tr>
 </table>
 
+The small pictures of ft_irc, Minishell, Philosophers and printf come from real runs of the programs.
+
+</details>
+
 ## Where to learn this
 
 - [Web Security Academy](https://portswigger.net/web-security): free labs for almost every kind of web bug
@@ -141,8 +148,6 @@ I'm a bug hunter and penetration tester. I go through software one tile at a tim
 - [Hacktivity](https://hackerone.com/hacktivity/overview): real reports that companies agreed to publish
 - [pwn.college](https://pwn.college/): for the bugs that live below the browser
 
-## About the pictures
+## About the picture
 
-The room at the top, the hunter and the beetle are drawn by the Python code in [`den`](den) and [`beetle`](beetle), saved as one SVG without any JavaScript, and drawn again every morning. The lit windows and the tiles under the beetle are my days on GitHub. Most of that light comes from the bug diary, which a [small job](diary) keeps by itself.
-
-The small pictures of ft_irc, Minishell, Philosophers and printf come from real runs of the programs.
+The room, the hunter and the beetle are drawn by the Python code in [`den`](den) and [`beetle`](beetle), saved as one SVG without any JavaScript, and drawn again every morning. The lit windows and the tiles under the beetle are my days on GitHub. Most of that light comes from the bug diary, which a [small job](diary) keeps by itself.
