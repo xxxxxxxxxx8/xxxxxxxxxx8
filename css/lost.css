@@ -1,0 +1,6 @@
+/* The page for addresses that lead nowhere: a display case whose insect has left. */
+.lost { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 2rem 1.25rem; background: var(--wall); border-bottom: 10px solid var(--skirting) }
+.lost main { display: grid; justify-items: start; gap: 1.1rem; max-width: 30rem }
+.lost .case { width: 15rem; margin-bottom: 1.2rem }
+.lost .case img { filter: brightness(0); opacity: .13; transform: rotate(-9deg) }
+.lost h1 { font-size: clamp(2.2rem, 8vw, 3.2rem) }
