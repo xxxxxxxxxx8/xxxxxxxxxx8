@@ -3,7 +3,7 @@ name: beetle
 on:
   push:
     branches: [main]
-    paths: ["beetle/**", ".github/workflows/beetle.yml"]
+    paths: ["beetle/**", "den/**", ".github/workflows/beetle.yml"]
   schedule:
     - cron: "17 5 * * *"
   workflow_dispatch:
@@ -23,11 +23,14 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.13"
-      - run: pip install --quiet numpy==2.3.5
+      - run: pip install --quiet numpy==2.3.5 fonttools==4.65.0
       - run: python -m beetle.activity
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - run: python -m beetle out
+      - run: python -m den out
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Publish to the beetle branch
         working-directory: out
         env:

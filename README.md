@@ -1,9 +1,11 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/xxxxxxxxxx8/xxxxxxxxxx8/beetle/beetle-dark.svg">
-  <img width="100%" src="https://raw.githubusercontent.com/xxxxxxxxxx8/xxxxxxxxxx8/beetle/beetle-light.svg" alt="The words BUG HUNTER in 3D. Behind them, a rainbow beetle crosses a board of green tiles and opens its wings.">
-</picture>
+<a href="https://xxxxxxxxxx8.github.io/xxxxxxxxxx8/"><picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/xxxxxxxxxx8/xxxxxxxxxx8/beetle/den.png">
+  <img width="100%" src="https://raw.githubusercontent.com/xxxxxxxxxx8/xxxxxxxxxx8/beetle/den.svg" alt="A room at night. A hunter with white hair and headphones sits at a monitor, a black cat at the rainy window. The hunter turns, the view dives into the screen, a target locks on a red beetle, and the words BUG HUNTER appear.">
+</picture></a>
 
-I'm a bug hunter and penetration tester. I go through software the way that beetle crosses the board: one tile at a time, until something breaks.
+I'm a bug hunter and penetration tester. I go through software one tile at a time, until something breaks.
+
+**[Sit down at the computer](https://xxxxxxxxxx8.github.io/xxxxxxxxxx8/)** to look around in the room above. Behind the monitor are my projects, a field guide to six web bugs, a terminal, and a diary of [real critical bugs](https://github.com/xxxxxxxxxx8/xxxxxxxxxx8/tree/gh-pages#readme), one page for every day since 2023.
 
 ## Open these in your browser
 
@@ -75,6 +77,6 @@ I'm a bug hunter and penetration tester. I go through software the way that beet
 - [Hacktivity](https://hackerone.com/hacktivity/overview): real reports that companies agreed to publish
 - [pwn.college](https://pwn.college/): for the bugs that live below the browser
 
-## About the beetle
+## About the picture
 
-The board is my last ten weeks on GitHub, a tile for each day, brighter where I did more. The code in [`beetle`](beetle) works out every frame in Python and saves the lot as one SVG, without any JavaScript. GitHub draws it again every morning.
+The room, the hunter and the beetle are drawn by the Python code in [`den`](den) and [`beetle`](beetle), saved as one SVG without any JavaScript, and drawn again every morning. The lit windows and the tiles under the beetle are my days on GitHub. Most of that light comes from the bug diary, which a [small job](diary) keeps by itself.
