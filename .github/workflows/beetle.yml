@@ -3,7 +3,7 @@ name: beetle
 on:
   push:
     branches: [main]
-    paths: ["beetle/**", "den/**", ".github/workflows/beetle.yml"]
+    paths: ["beetle/**", "den/**", "pictures/**", ".github/workflows/beetle.yml"]
   schedule:
     - cron: "17 5 * * *"
   workflow_dispatch:
@@ -40,3 +40,20 @@ jobs:
           git add .
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit --quiet --message "Redraw"
           git push --quiet --force "https://x-access-token:$GITHUB_TOKEN@github.com/$GITHUB_REPOSITORY" beetle
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: gh-pages
+          path: site
+      # The profile takes its pictures from the site. raw.githubusercontent.com refuses visitors who load many files.
+      - name: Publish to the site
+        working-directory: site
+        run: |
+          rm -rf readme
+          cp -r ../pictures readme
+          cp ../out/den.svg ../out/den.png readme
+          git add --all readme
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --quiet --message "Renew the pictures of the profile"
+          git push --quiet origin HEAD:gh-pages || { git pull --quiet --rebase origin gh-pages && git push --quiet origin HEAD:gh-pages; }

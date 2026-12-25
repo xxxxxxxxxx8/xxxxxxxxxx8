@@ -1,6 +1,4 @@
 """Puts the room, the hunter and the monitor on one timeline."""
-import re
-
 from .cat import cat
 from .clock import *
 from .cutin import cut_in
@@ -10,7 +8,6 @@ from .room import EYE_X, EYE_Y, SCREEN, before_glass, behind_glass, monitor, ope
 from .scenes import hunt, world
 
 STORY = 'Bug Hunter. A night room with rain at the window. Someone with white hair watches a red beetle run over a contribution board on the monitor.'
-CALM = '.calm{display:none}@media(prefers-reduced-motion:reduce){.calm{display:inline}.film{display:none}}'
 CLOSE = WIDTH / SCREEN[2]
 PIVOT = tuple((size / 2 - CLOSE * eye) / (1 - CLOSE) for size, eye in ((WIDTH, EYE_X), (HEIGHT, EYE_Y)))
 
@@ -43,34 +40,9 @@ def film(days, weeks):
     return clock + about(PIVOT, followed('scale', lambda t: (zoom(t),), .0008, digits=4), *room, figure) + cut_in()
 
 
-def groups(text):
-    """Every group with a name, as {name: (start, end)}, outer groups first."""
-    found, waiting = {}, []
-    for mark in re.finditer(r'<g\b[^>]*?(/?)>|</g>', text):
-        if mark.group() == '</g>':
-            name, start = waiting.pop()
-            if name:
-                found[name] = start, mark.end()
-        elif not mark.group(1):
-            waiting.append(((re.findall(r' id="(\w+)"', mark.group()) or [None])[0], mark.start()))
-    return dict(sorted(found.items(), key=lambda item: item[1]))
-
-
-def borrowed(still, film):
-    """The still picture without everything that the film already draws in the same way."""
-    there, out, at = groups(film), '', 0
-    for name, (start, end) in groups(still).items():
-        if start >= at and name in there and still[start:end] == film[slice(*there[name])]:
-            out += still[at:start] + f'<use href="#{name}"/>'
-            at = end
-    return re.sub(r' id="\w+"', '', out + still[at:])
-
-
 def still_picture(days, weeks):
     return svg(openings(), still_room(days, weeks))
 
 
 def moving_picture(days, weeks):
-    """The film, and the still room for everyone who has asked for less movement."""
-    moving = film(days, weeks)
-    return svg(tag('style', CALM), openings(), group(moving, class_='film'), group(borrowed(still_room(days, weeks), moving), class_='calm'))
+    return svg(openings(), film(days, weeks))
