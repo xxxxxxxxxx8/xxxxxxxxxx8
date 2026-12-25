@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="ft_printf turns the letter B and the number 66 into the line: B is 66 or 42." font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
+<path fill="#0f0c27" d="M0 0h640v360h-640z"/>
+<text x="36" y="82" font-size="24" fill="#f4e7c9" xml:space="preserve"><tspan fill="#cbc5f1">ft_printf</tspan>("<tspan fill="#ffb02e">%c</tspan> is <tspan fill="#25d9c2">%d</tspan> or <tspan fill="#ff8aa1">%x</tspan>",</text>
+<text x="36" y="124" font-size="24" fill="#f4e7c9" xml:space="preserve">          <tspan fill="#ffb02e">'B'</tspan>, <tspan fill="#25d9c2">66</tspan>, <tspan fill="#ff8aa1">66</tspan>)</text>
+<path fill="#1b1645" d="M0 168h640v116h-640z"/>
+<text x="320" y="247" font-size="62" fill="#f4e7c9" text-anchor="middle" font-weight="700" xml:space="preserve"><tspan fill="#ffb02e">B</tspan> is <tspan fill="#25d9c2">66</tspan> or <tspan fill="#ff8aa1">42</tspan></text>
+<text x="320" y="330" font-size="22" fill="#a59cdc" text-anchor="middle" xml:space="preserve">returns 13, the number of characters</text>
+</svg>

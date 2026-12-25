@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="A short text. A bar moves down through it, one line at a time." font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
+<style>@media(prefers-reduced-motion:no-preference){.line{animation:line 7.5s step-end infinite}@keyframes line{0%{transform:translateY(0px)}20%{transform:translateY(50px)}40%{transform:translateY(100px)}60%{transform:translateY(150px)}80%{transform:translateY(200px)}}}</style>
+<path fill="#0c2340" d="M0 0h640v360h-640z"/>
+<g class="line"><path fill="#12708a" d="M0 26h640v50h-640z"/></g>
+<text x="34" y="60" font-size="25" fill="#f4e7c9" xml:space="preserve"><tspan fill="#7fb0c9">1  </tspan>The scanner came back empty.</text>
+<text x="34" y="110" font-size="25" fill="#f4e7c9" xml:space="preserve"><tspan fill="#7fb0c9">2  </tspan>So did the second one.</text>
+<text x="34" y="160" font-size="25" fill="#f4e7c9" xml:space="preserve"><tspan fill="#7fb0c9">3  </tspan>I read robots.txt again,</text>
+<text x="34" y="210" font-size="25" fill="#f4e7c9" xml:space="preserve"><tspan fill="#7fb0c9">4  </tspan>one line at a time,</text>
+<text x="34" y="260" font-size="25" fill="#f4e7c9" xml:space="preserve"><tspan fill="#7fb0c9">5  </tspan>and there it was.</text>
+<path fill="#081a30" d="M0 292h640v68h-640z"/>
+<text x="34" y="334" font-size="24" fill="#f4e7c9" xml:space="preserve">line = <tspan fill="#25d9c2">get_next_line</tspan>(fd);</text>
+</svg>

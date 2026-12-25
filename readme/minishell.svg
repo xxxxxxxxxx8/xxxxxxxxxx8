@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="A shell counts lines through two pipes, fills in a variable and does not know the command find-bugs." font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
+<path fill="#0f0c27" d="M0 0h640v360h-640z"/>
+<text x="34" y="57" font-size="24" fill="#f4e7c9" xml:space="preserve"><tspan fill="#25d9c2">% </tspan><tspan fill="#f4e7c9">cat access.log | grep 403 | wc -l</tspan></text>
+<text x="34" y="100" font-size="24" fill="#f4e7c9" xml:space="preserve"><tspan fill="#a59cdc">3</tspan></text>
+<text x="34" y="143" font-size="24" fill="#f4e7c9" xml:space="preserve"><tspan fill="#25d9c2">% </tspan><tspan fill="#f4e7c9">export TARGET=staging</tspan></text>
+<text x="34" y="186" font-size="24" fill="#f4e7c9" xml:space="preserve"><tspan fill="#25d9c2">% </tspan><tspan fill="#f4e7c9">echo "in scope: $TARGET"</tspan></text>
+<text x="34" y="229" font-size="24" fill="#f4e7c9" xml:space="preserve"><tspan fill="#a59cdc">in scope: staging</tspan></text>
+<text x="34" y="272" font-size="24" fill="#f4e7c9" xml:space="preserve"><tspan fill="#25d9c2">% </tspan><tspan fill="#f4e7c9">find-bugs</tspan></text>
+<text x="34" y="315" font-size="24" fill="#f4e7c9" xml:space="preserve"><tspan fill="#ff8aa1">minishell: find-bugs: command not found</tspan></text>
+</svg>

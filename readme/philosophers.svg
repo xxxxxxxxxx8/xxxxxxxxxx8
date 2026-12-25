@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="Five philosophers around a table with five forks. They take turns eating, sleeping and thinking." font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
+<style>@media(prefers-reduced-motion:no-preference){.p0{animation:p0 9.6s step-end infinite}@keyframes p0{0%{fill:#ffb02e}12.5%{fill:#5b8def}25%{fill:#4a3a8c}31.25%{fill:#ffb02e}43.75%{fill:#5b8def}56.25%{fill:#4a3a8c}62.5%{fill:#ffb02e}75%{fill:#5b8def}87.5%{fill:#4a3a8c}}.p1{animation:p1 9.6s step-end infinite}@keyframes p1{0%{fill:#4a3a8c}12.5%{fill:#ffb02e}25%{fill:#5b8def}37.5%{fill:#4a3a8c}50%{fill:#ffb02e}62.5%{fill:#5b8def}75%{fill:#4a3a8c}87.5%{fill:#ffb02e}}.p2{animation:p2 9.6s step-end infinite}@keyframes p2{0%{fill:#ffb02e}12.5%{fill:#5b8def}25%{fill:#4a3a8c}37.5%{fill:#ffb02e}50%{fill:#5b8def}62.5%{fill:#4a3a8c}75%{fill:#ffb02e}87.5%{fill:#5b8def}}.p3{animation:p3 9.6s step-end infinite}@keyframes p3{0%{fill:#4a3a8c}25%{fill:#ffb02e}37.5%{fill:#5b8def}50%{fill:#4a3a8c}62.5%{fill:#ffb02e}75%{fill:#5b8def}87.5%{fill:#4a3a8c}}.p4{animation:p4 9.6s step-end infinite}@keyframes p4{0%{fill:#4a3a8c}12.5%{fill:#ffb02e}25%{fill:#5b8def}37.5%{fill:#4a3a8c}43.75%{fill:#ffb02e}56.25%{fill:#5b8def}68.75%{fill:#4a3a8c}75%{fill:#ffb02e}87.5%{fill:#5b8def}}}</style>
+<path fill="#1a1547" d="M0 0h640v360h-640z"/>
+<circle cx="320" cy="186" r="102" fill="#6b4a2f"/><circle cx="320" cy="180" r="102" fill="#8a5f38"/>
+<circle class="p0" cx="320" cy="53" r="37" fill="#ffb02e"/><circle cx="320" cy="120" r="19" fill="#f4e7c9"/><circle class="p0" cx="320" cy="120" r="10" fill="#ffb02e"/>
+<circle class="p1" cx="446.5" cy="144.9" r="37" fill="#4a3a8c"/><circle cx="382.8" cy="165.6" r="19" fill="#f4e7c9"/><circle class="p1" cx="382.8" cy="165.6" r="10" fill="#4a3a8c"/>
+<circle class="p2" cx="398.2" cy="293.6" r="37" fill="#ffb02e"/><circle cx="358.8" cy="239.4" r="19" fill="#f4e7c9"/><circle class="p2" cx="358.8" cy="239.4" r="10" fill="#ffb02e"/>
+<circle class="p3" cx="241.8" cy="293.6" r="37" fill="#4a3a8c"/><circle cx="281.2" cy="239.4" r="19" fill="#f4e7c9"/><circle class="p3" cx="281.2" cy="239.4" r="10" fill="#4a3a8c"/>
+<circle class="p4" cx="193.5" cy="144.9" r="37" fill="#4a3a8c"/><circle cx="257.2" cy="165.6" r="19" fill="#f4e7c9"/><circle class="p4" cx="257.2" cy="165.6" r="10" fill="#4a3a8c"/>
+<path fill="none" stroke="#cbc5f1" stroke-width="5" stroke-linecap="round" d="M345.9 150.4L371.7 114.8"/>
+<path fill="none" stroke="#cbc5f1" stroke-width="5" stroke-linecap="round" d="M361.8 199.6L403.7 213.2"/>
+<path fill="none" stroke="#cbc5f1" stroke-width="5" stroke-linecap="round" d="M320 230L320 274"/>
+<path fill="none" stroke="#cbc5f1" stroke-width="5" stroke-linecap="round" d="M278.2 199.6L236.3 213.2"/>
+<path fill="none" stroke="#cbc5f1" stroke-width="5" stroke-linecap="round" d="M294.1 150.4L268.3 114.8"/>
+<circle cx="34" cy="250" r="9" fill="#ffb02e"/><text x="54" y="257" font-size="21" fill="#cbc5f1" xml:space="preserve">eating</text>
+<circle cx="34" cy="286" r="9" fill="#5b8def"/><text x="54" y="293" font-size="21" fill="#cbc5f1" xml:space="preserve">sleeping</text>
+<circle cx="34" cy="322" r="9" fill="#4a3a8c"/><text x="54" y="329" font-size="21" fill="#cbc5f1" xml:space="preserve">thinking</text>
+</svg>
