@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="A heart monitor beats twice and goes flat. Below it waits a flag with three empty places." font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
+<style>@media(prefers-reduced-motion:no-preference){.pulse{stroke-dasharray:100;animation:run 7s steps(70) infinite}@keyframes run{0%{stroke-dashoffset:100}70%,100%{stroke-dashoffset:0}}}</style>
+<path fill="#170a24" d="M0 0h640v360h-640z"/>
+<path fill="none" stroke="#2c1438" stroke-width="2" d="M40 0V360M80 0V360M120 0V360M160 0V360M200 0V360M240 0V360M280 0V360M320 0V360M360 0V360M400 0V360M440 0V360M480 0V360M520 0V360M560 0V360M600 0V360M0 20H640M0 60H640M0 100H640M0 140H640M0 180H640M0 220H640M0 260H640M0 300H640M0 340H640"/>
+<path class="pulse" fill="none" stroke="#ff2d55" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" pathLength="100" d="M-10 170H40q14-26 28 0h16l10 16 18-128 20 176 14-64h18q20-40 42 0H240q14-26 28 0h16l10 16 18-128 20 176 14-64h18q20-40 42 0H650"/>
+<text x="94" y="312" font-size="34" fill="#f4e7c9" textLength="163" xml:space="preserve">VoidBox{</text>
+<path fill="none" stroke="#cbc5f1" stroke-width="3" stroke-dasharray="7 6" d="M266 283h66v40h-66z"/>
+<path fill="none" stroke="#cbc5f1" stroke-width="3" stroke-dasharray="7 6" d="M344 283h66v40h-66z"/>
+<path fill="none" stroke="#cbc5f1" stroke-width="3" stroke-dasharray="7 6" d="M422 283h66v40h-66z"/>
+<text x="500" y="312" font-size="34" fill="#f4e7c9" xml:space="preserve">}</text>
+</svg>

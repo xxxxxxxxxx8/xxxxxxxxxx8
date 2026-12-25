@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="An IRC channel called bugs. Theo gets kicked and cannot come back in." font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
+<style>@media(prefers-reduced-motion:no-preference){#here{animation:here 1.2s step-end infinite}@keyframes here{50%{opacity:0}}}</style>
+<path fill="#0f0c27" d="M0 0h640v360h-640z"/>
+<path fill="#1b1645" d="M0 0h640v62h-640z"/>
+<text x="28" y="41" font-size="27" fill="#f4e7c9" font-weight="700" xml:space="preserve"><tspan fill="#ffb02e">#bugs</tspan></text>
+<text x="136" y="40" font-size="22" fill="#a59cdc" xml:space="preserve">one poll(), every socket</text>
+<text x="28" y="111" font-size="25" fill="#f4e7c9" xml:space="preserve"><tspan fill="#25d9c2">noor</tspan></text>
+<text x="112" y="111" font-size="25" fill="#f4e7c9" xml:space="preserve">who broke the build?</text>
+<text x="28" y="157" font-size="25" fill="#f4e7c9" xml:space="preserve"><tspan fill="#cbc5f1">theo</tspan></text>
+<text x="112" y="157" font-size="25" fill="#f4e7c9" xml:space="preserve">not me, I only split the packet</text>
+<text x="28" y="203" font-size="25" fill="#f4e7c9" xml:space="preserve"><tspan fill="#ffb02e">mira</tspan></text>
+<text x="112" y="203" font-size="25" fill="#a59cdc" xml:space="preserve">made it invite only: +i</text>
+<text x="28" y="249" font-size="25" fill="#f4e7c9" xml:space="preserve"><tspan fill="#ffb02e">mira</tspan></text>
+<text x="112" y="249" font-size="25" fill="#a59cdc" xml:space="preserve">kicked theo: nice try</text>
+<text x="28" y="295" font-size="25" fill="#f4e7c9" xml:space="preserve"><tspan fill="#cbc5f1">theo</tspan></text>
+<text x="112" y="295" font-size="25" fill="#ff8aa1" xml:space="preserve">473 Cannot join channel (+i)</text>
+<path fill="#25d9c2" d="M28 315h14v27h-14z" id="here"/>
+</svg>

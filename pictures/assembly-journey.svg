@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="Five system calls in a row, and next to them a browser that shows the page Hello from Assembly." font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
+<style>@media(prefers-reduced-motion:no-preference){.step{animation:step 6s step-end infinite}@keyframes step{0%{transform:translateY(0px)}20%{transform:translateY(50px)}40%{transform:translateY(100px)}60%{transform:translateY(150px)}80%{transform:translateY(200px)}}}</style>
+<path fill="#16123a" d="M0 0h640v360h-640z"/>
+<text x="34" y="58" font-size="24" fill="#a59cdc" xml:space="preserve">rax</text>
+<g class="step"><path fill="#43317c" d="M20 78h226v46h-226z"/></g>
+<text x="34" y="110" font-size="25" fill="#f4e7c9" xml:space="preserve"><tspan fill="#ffb02e">41  </tspan>socket</text>
+<text x="34" y="160" font-size="25" fill="#f4e7c9" xml:space="preserve"><tspan fill="#ffb02e">49  </tspan>bind</text>
+<text x="34" y="210" font-size="25" fill="#f4e7c9" xml:space="preserve"><tspan fill="#ffb02e">50  </tspan>listen</text>
+<text x="34" y="260" font-size="25" fill="#f4e7c9" xml:space="preserve"><tspan fill="#ffb02e">43  </tspan>accept</text>
+<text x="34" y="310" font-size="25" fill="#f4e7c9" xml:space="preserve"><tspan fill="#ffb02e">1   </tspan>write</text>
+<path fill="#d6dae4" d="M278 54h334v262h-334z"/>
+<path fill="#fff" d="M296 66h298v28h-298zM278 106h334v210h-334z"/>
+<text x="308" y="87" font-size="18" fill="#2b3140" xml:space="preserve">localhost:8080</text>
+<text x="300" y="172" font-size="38" fill="#000" font-weight="700" font-family="'Times New Roman',Times,serif" xml:space="preserve">Hello from</text>
+<text x="300" y="216" font-size="38" fill="#000" font-weight="700" font-family="'Times New Roman',Times,serif" xml:space="preserve">Assembly!</text>
+<text x="300" y="262" font-size="20" fill="#000" font-family="'Times New Roman',Times,serif" xml:space="preserve">No libc, no frameworks,</text>
+<text x="300" y="288" font-size="20" fill="#000" font-family="'Times New Roman',Times,serif" xml:space="preserve">just Linux syscalls.</text>
+</svg>
