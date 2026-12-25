@@ -1,0 +1,58 @@
+/* The bug diary. It is used on the page and inside the window of the computer. */
+.diary { container: diary / inline-size; min-width: 0 }
+.diary button { cursor: pointer }
+.plain { border: 0; padding: .1em 0; background: none; color: var(--moon); text-decoration: underline 2px var(--light); text-underline-offset: .22em; text-align: left }
+.plain:hover { color: #fff; text-decoration-color: var(--amber) }
+.tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: .9rem 2rem; margin-bottom: 1.1rem }
+.birthday { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem }
+.birthday b { font-weight: 750; color: var(--moon) }
+.birthday > span:first-of-type { display: flex; gap: .45rem }
+.birthday select { height: 100%; padding: .45em .5em .4em; border: 2px solid #6f66b8; border-radius: 3px; background: var(--deep); color: var(--text) }
+.years { display: flex; gap: .2rem 1rem; color: var(--soft) }
+.city { position: relative; background: #0f0c27 }
+.sky { background: #14123f url(../pictures/sky.svg) 50% 100% / cover no-repeat; overflow: hidden }
+.street { display: flex; align-items: end; gap: 14px; padding: 2.9rem 1.1rem 0; overflow-x: auto; position: relative; scrollbar-color: #5a4da8 #0f0c27; scrollbar-width: thin }
+.house { flex: none; width: 184px }
+.house::before { content: ""; display: block; height: 56px; margin-bottom: -5px; background: url(../pictures/roofs.svg) calc((1 - var(--roof)) * 184px) 0 / 2208px 56px no-repeat }
+.floors { display: grid; grid-template-columns: repeat(7, 24px); grid-auto-rows: 24px; justify-content: center; padding: 6px 8px 8px; background: #16123a }
+.floors button { position: relative; width: 24px; height: 24px; padding: 0; border: 0; background: none }
+.floors button::before { content: ""; position: absolute; inset: 4px 3px 5px; background: #2b2468 }
+.floors button::after { content: ""; position: absolute; inset: 4px auto 5px 11px; width: 1.5px; background: #16123a; opacity: .55 }
+[data-lit="1"]::before { background: #8d5a62 !important }
+[data-lit="2"]::before { background: #b9704c !important }
+[data-lit="3"]::before { background: #e2912f !important }
+[data-lit="4"]::before { background: #ffbe49 !important }
+[data-lit="5"]::before { background: #fff2cb !important }
+.floors button:hover::before { inset: 2px 1px 3px }
+.floors button[aria-current]::before { box-shadow: 0 0 0 2px #16123a, 0 0 0 4px var(--glow) }
+.floors button:focus-visible { z-index: 1; outline-offset: 0 }
+.house > p { margin: 0 0 .55rem; padding: .3em 0 .15em; background: var(--label); color: var(--ink); font: 400 .98rem/1.25 Label, Text, sans-serif; text-align: center }
+.caption { padding: .55rem 1.1rem .6rem; min-height: 2.75rem; color: var(--moon); font-size: .95rem }
+.pages { display: grid; grid-template-columns: minmax(0, 1fr) 15.5rem; gap: 1.6rem 2.6rem; margin-top: 1.5rem; align-items: start }
+.day:focus { outline: none }
+.day h3 { font: 400 1.5rem/1.2 Title, Text, sans-serif; color: var(--moon) }
+.turn, .turn span { display: flex; flex-wrap: wrap; gap: .2rem 1rem }
+.turn { margin-top: .5rem; font-size: .95rem; gap: .2rem 1.6rem; color: var(--soft) }
+.turn span { gap: .2rem .6rem }
+.day .intro { margin: .9rem 0 .3rem }
+.day li { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); gap: .2rem 1rem; padding: .8rem 0; border-top: 1px solid rgb(185 176 230 / .28) }
+.day li:first-child { border-top: 0 }
+.day li p { margin-top: .1rem; overflow-wrap: anywhere }
+.day li strong { font-weight: 700; color: #fff }
+.score { width: 3.4rem; padding: .28em .3em .16em; background: #7a3b52; color: #fff; font: 400 1.02rem/1.2 Title, Text, sans-serif; text-align: center; height: fit-content }
+.used .score { background: var(--neon); color: #22020a }
+.day em { margin-left: .8rem; padding: .1em .55em; background: var(--neon); color: #22020a; font-style: normal; font-weight: 750; font-size: .86rem; white-space: nowrap }
+.day .button { margin-top: .8rem }
+.pages aside h4 { margin: .2rem 0 .3rem }
+.pages aside ol { margin: 0 0 .7rem; padding: 0; list-style: none }
+.pages aside li { padding: .32rem 0 }
+.pages aside small { display: block; color: var(--soft); font-size: .84rem }
+.window .diary { padding: 1.1rem 1.4rem 1.8rem }
+.window .diary .plain { color: #eafaf7 }
+.window .diary .years, .window .diary .turn, .window .diary aside small { color: #a9cbd3 }
+@container diary (max-width: 700px) {
+  .pages { grid-template-columns: minmax(0, 1fr) }
+  .street { padding-inline: .8rem }
+}
+@media (max-width: 759px) { .window .diary { padding: 1rem .9rem 2.2rem } }
+[data-roof="1"] { --roof: 1 } [data-roof="2"] { --roof: 2 } [data-roof="3"] { --roof: 3 } [data-roof="4"] { --roof: 4 } [data-roof="5"] { --roof: 5 } [data-roof="6"] { --roof: 6 } [data-roof="7"] { --roof: 7 } [data-roof="8"] { --roof: 8 } [data-roof="9"] { --roof: 9 } [data-roof="10"] { --roof: 10 } [data-roof="11"] { --roof: 11 } [data-roof="12"] { --roof: 12 }

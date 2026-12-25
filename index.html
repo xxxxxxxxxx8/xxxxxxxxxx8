@@ -1,6 +1,312 @@
 <!doctype html>
 <html lang="en">
-<meta charset="utf-8">
-<title>Bug hunter</title>
-<meta http-equiv="refresh" content="0; url=https://github.com/xxxxxxxxxx8">
-<p><a href="https://github.com/xxxxxxxxxx8">Go to the profile</a></p>
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; connect-src 'self'; font-src 'self'; form-action 'none'; frame-src https://xxxxxxxxxx8.github.io; img-src 'self'; script-src 'self'; style-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>xxxxxxxxxx8, bug hunter and penetration tester</title>
+  <meta name="description" content="A forensics workspace, a web bug lab and five more projects that run in your browser. A field guide to six web bugs, and a diary of real critical vulnerabilities.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0f0c27">
+  <link rel="canonical" href="https://xxxxxxxxxx8.github.io/xxxxxxxxxx8/">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://xxxxxxxxxx8.github.io/xxxxxxxxxx8/">
+  <meta property="og:title" content="xxxxxxxxxx8, bug hunter and penetration tester">
+  <meta property="og:description" content="Seven projects that run in your browser, a field guide to six web bugs and a diary of real critical vulnerabilities.">
+  <meta name="twitter:card" content="summary">
+  <link rel="preload" href="fonts/title.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/text.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/page.css">
+  <script type="module" src="js/start.js"></script>
+</head>
+<body>
+<div id="page">
+  <header id="den">
+    <div id="view">
+      <div id="stage" role="img" aria-label="A room at night, seen from behind a hunter with white hair and headphones. On the screen, a red beetle crosses a board of tiles. A neon sign shows the character for insect, and a black cat sits in the window in front of a full moon.">
+        <div class="far">
+          <img src="room/back.svg" alt="" width="1600" height="864">
+          <img class="sign" src="room/sign.svg" alt="" width="472" height="312">
+          <img src="room/things.svg" alt="" width="1600" height="864">
+          <img class="tail" src="room/tail.svg" alt="" width="64" height="160">
+          <img class="lids" src="room/lids.svg" alt="" width="72" height="24">
+        </div>
+        <div class="middle">
+          <img src="room/monitor.svg" alt="" width="1600" height="864">
+          <div class="screen"><img src="room/board.svg" alt="" width="1600" height="864"><img class="prompt" src="room/prompt.svg" alt="" width="1600" height="106"></div>
+        </div>
+        <div class="near">
+          <img src="room/near.svg" alt="" width="1600" height="864">
+          <img class="steam" src="room/steam.svg" alt="" width="60" height="104">
+        </div>
+        <div class="front">
+          <img src="room/hunter.svg" alt="" width="1600" height="864">
+          <img class="head" src="room/head.svg" alt="" width="350" height="410">
+        </div>
+      </div>
+    </div>
+    <div id="hello">
+      <h1>Bug hunter</h1>
+      <p>I look for security holes in web applications, with permission. I also build things, and seven of them run right here in your browser.</p>
+      <div class="ways">
+        <a class="button" id="enter" href="#/" hidden>Enter the computer</a>
+        <a href="#work">Just show me the work</a>
+        <small id="hint" hidden>You can also press Enter or click the monitor.</small>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="work" aria-labelledby="work-title">
+      <div class="lead">
+        <h2 id="work-title">Work</h2>
+        <p>Seven projects. All of them run in your browser, and the code of each one is open to read.</p>
+      </div>
+      <div class="wall">
+        <article class="piece" id="eviforge" data-short="Forensics workspace">
+          <a class="frame" href="https://xxxxxxxxxx8.github.io/EviForGe/" tabindex="-1"><img src="pictures/eviforge.webp" srcset="pictures/eviforge-640.webp 640w, pictures/eviforge.webp 1280w" sizes="(min-width: 900px) 60vw, 92vw" alt="A case with six numbered pieces of evidence and a time scale of one night." width="1280" height="800" loading="lazy"></a>
+          <div class="words">
+            <h3>EviForge</h3>
+            <p>A workspace for digital forensics that keeps a verified copy of every file and writes down who touched it. A small invented case is waiting for you: an invoice, a late click and a bakery that should have gone to bed.</p>
+            <p class="made">Python, FastAPI, SQLAlchemy</p>
+            <p class="go"><a class="button" href="https://xxxxxxxxxx8.github.io/EviForGe/">Try it<span class="unseen">: EviForge</span></a> <a href="https://github.com/xxxxxxxxxx8/EviForGe">Read the code<span class="unseen"> of EviForge</span></a></p>
+          </div>
+        </article>
+        <article class="piece" id="web-bug-lab" data-short="Six holes and their fixes">
+          <a class="frame" href="https://xxxxxxxxxx8.github.io/Web_vulnb/" tabindex="-1"><img src="pictures/web-bug-lab.webp" srcset="pictures/web-bug-lab-640.webp 640w, pictures/web-bug-lab.webp 1280w" sizes="(min-width: 900px) 60vw, 92vw" alt="The same search form twice, broken and fixed. The broken one has just handed out two API keys." width="1280" height="800" loading="lazy"></a>
+          <div class="words">
+            <h3>Web bug lab</h3>
+            <p>Six classic web holes, each written twice: once broken and once fixed. Throw the same attack at both, then read the two functions side by side to see which line made the difference.</p>
+            <p class="made">Python, Flask, SQLite</p>
+            <p class="go"><a class="button" href="https://xxxxxxxxxx8.github.io/Web_vulnb/">Try it<span class="unseen">: Web bug lab</span></a> <a href="https://github.com/xxxxxxxxxx8/Web_vulnb">Read the code<span class="unseen"> of the Web bug lab</span></a></p>
+          </div>
+        </article>
+        <article class="piece" id="paper-trail" data-short="A desk for bug reports">
+          <a class="frame" href="https://xxxxxxxxxx8.github.io/Django/" tabindex="-1"><img src="pictures/paper-trail.webp" srcset="pictures/paper-trail-640.webp 640w, pictures/paper-trail.webp 1280w" sizes="(min-width: 900px) 42vw, 92vw" alt="A bug report with a green stamp that says accepted." width="1280" height="800" loading="lazy"></a>
+          <div class="words">
+            <h3>Paper Trail</h3>
+            <p>A private desk for bug reports, from the first draft to the fix. A report without steps and impact stays a draft, and once it is sent, its text is locked.</p>
+            <p class="made">Python, Django</p>
+            <p class="go"><a class="button" href="https://xxxxxxxxxx8.github.io/Django/">Try it<span class="unseen">: Paper Trail</span></a> <a href="https://github.com/xxxxxxxxxx8/Django">Read the code<span class="unseen"> of Paper Trail</span></a></p>
+          </div>
+        </article>
+        <article class="piece" id="cub3d" data-short="A 3D maze in C" data-small>
+          <a class="frame" href="https://xxxxxxxxxx8.github.io/cub3d/" tabindex="-1"><img src="pictures/cub3d.webp" srcset="pictures/cub3d-640.webp 640w, pictures/cub3d.webp 1280w" sizes="(min-width: 900px) 50vw, 92vw" alt="A corridor of dark machines and glowing windows, seen in first person." width="1280" height="800" loading="lazy"></a>
+          <div class="words">
+            <h3>cub3d</h3>
+            <p>A 3D maze in C, drawn one column of pixels at a time and without a 3D library. Two of us made it, and my part was the map parser, the textures, the maps and the final polish.</p>
+            <p class="made">C, WebAssembly</p>
+            <p class="go"><a class="button" href="https://xxxxxxxxxx8.github.io/cub3d/">Try it<span class="unseen">: cub3d</span></a> <a href="https://github.com/xxxxxxxxxx8/cub3d">Read the code<span class="unseen"> of cub3d</span></a></p>
+          </div>
+        </article>
+        <article class="piece" id="raycasting" data-short="The maths in 16 lessons">
+          <a class="frame" href="https://radians-and-pi-visualized-for-cub3.vercel.app/" tabindex="-1"><img src="pictures/raycasting.webp" srcset="pictures/raycasting-640.webp 640w, pictures/raycasting.webp 1280w" sizes="(min-width: 900px) 50vw, 92vw" alt="A map from above with one red ray, next to the 3D view it draws." width="1280" height="800" loading="lazy"></a>
+          <div class="words">
+            <h3>Raycasting, explained</h3>
+            <p>The maths behind cub3d in sixteen short lessons. In the playground you pick one ray and follow it across the map, step by step.</p>
+            <p class="made">TypeScript, React</p>
+            <p class="go"><a class="button" href="https://radians-and-pi-visualized-for-cub3.vercel.app/">Try it<span class="unseen">: Raycasting, explained</span></a> <a href="https://github.com/xxxxxxxxxx8/radians-and-pi-visualized-for-cub3D">Read the code<span class="unseen"> of Raycasting, explained</span></a></p>
+          </div>
+        </article>
+        <article class="piece" id="so_long" data-short="A small maze game in C" data-small>
+          <a class="frame" href="https://xxxxxxxxxx8.github.io/1337-so_long/" tabindex="-1"><img src="pictures/so_long.webp" srcset="pictures/so_long-640.webp 640w, pictures/so_long.webp 1280w" sizes="(min-width: 900px) 42vw, 92vw" alt="A yellow character eats dots and cherries in a blue maze." width="1280" height="800" loading="lazy"></a>
+          <div class="words">
+            <h3>so_long</h3>
+            <p>A small maze game in C: eat every cherry, then find the door. Before the window opens, the game walks through a copy of the map and refuses the ones that nobody can win.</p>
+            <p class="made">C, WebAssembly</p>
+            <p class="go"><a class="button" href="https://xxxxxxxxxx8.github.io/1337-so_long/">Try it<span class="unseen">: so_long</span></a> <a href="https://github.com/xxxxxxxxxx8/1337-so_long">Read the code<span class="unseen"> of so_long</span></a></p>
+          </div>
+        </article>
+        <article class="piece" id="push_swap" data-short="Sorting with two stacks" data-small>
+          <a class="frame" href="https://xxxxxxxxxx8.github.io/push_swap/" tabindex="-1"><img src="pictures/push_swap.webp" srcset="pictures/push_swap-640.webp 640w, pictures/push_swap.webp 1280w" sizes="(min-width: 900px) 60vw, 92vw" alt="A hundred coloured bars on their way between two piles." width="1280" height="800" loading="lazy"></a>
+          <div class="words">
+            <h3>push_swap</h3>
+            <p>Sorts numbers in C with nothing but two stacks and eleven allowed moves. For a hundred random numbers it needs 565 moves on average, and the school allows 700.</p>
+            <p class="made">C, WebAssembly</p>
+            <p class="go"><a class="button" href="https://xxxxxxxxxx8.github.io/push_swap/">Try it<span class="unseen">: push_swap</span></a> <a href="https://github.com/xxxxxxxxxx8/push_swap">Read the code<span class="unseen"> of push_swap</span></a></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="guide" aria-labelledby="guide-title">
+      <div class="lead">
+        <h2 id="guide-title">Field guide</h2>
+        <p>Six bugs that live in web applications, each next to the animal that behaves like it. All of them can be tried, legally, in the <a href="https://xxxxxxxxxx8.github.io/Web_vulnb/">Web bug lab</a>.</p>
+      </div>
+      <ul class="drawer">
+        <li><a class="case" href="#sql-injection"><img src="bugs/mosquito.svg" alt="" width="240" height="240" loading="lazy"><b>SQL injection</b> <i>Mosquito</i></a></li>
+        <li><a class="case" href="#stored-xss"><img src="bugs/wasp.svg" alt="" width="240" height="240" loading="lazy"><b>Stored cross-site scripting</b> <i>Parasitic wasp</i></a></li>
+        <li><a class="case" href="#access-control"><img src="bugs/bee.svg" alt="" width="240" height="240" loading="lazy"><b>Broken access control</b> <i>Cuckoo bee</i></a></li>
+        <li><a class="case" href="#path-traversal"><img src="bugs/woodworm.svg" alt="" width="240" height="240" loading="lazy"><b>Path traversal</b> <i>Woodworm</i></a></li>
+        <li><a class="case" href="#ssrf"><img src="bugs/ant.svg" alt="" width="240" height="240" loading="lazy"><b>Server-side request forgery</b> <i>Steered ant</i></a></li>
+        <li><a class="case" href="#mass-assignment"><img src="bugs/tick.svg" alt="" width="240" height="240" loading="lazy"><b>Mass assignment</b> <i>Tick</i></a></li>
+      </ul>
+
+      <article class="bug" id="sql-injection" data-animal="mosquito">
+        <div class="case"><img src="bugs/mosquito.svg" alt="A mosquito with striped legs and a belly full of red, seen from above." width="240" height="240" loading="lazy"><b>Mosquito</b></div>
+        <div class="words">
+          <h3>SQL injection</h3>
+          <p class="why">A mosquito pushes a thin needle through the skin and drinks. Here the needle is a single quote.</p>
+          <h4>What it does</h4>
+          <p>Text from a visitor becomes part of a database command. The visitor can then change what the command does: read other tables, change rows or delete them.</p>
+          <h4>How to spot it</h4>
+          <p>Type a single quote into a field. An error, or a page that suddenly looks different, is a good sign. In the code, look for SQL that is glued together from strings.</p>
+          <h4>How to fix it</h4>
+          <p>Send the command and the values separately, as a parameterised query. Names of tables and columns cannot be parameters, so pick those from a fixed list.</p>
+        </div>
+        <div class="fix">
+          <figure class="broken"><figcaption>Broken</figcaption><pre tabindex="0"><code>sql = f"SELECT * FROM lamps WHERE name = '<mark>{q}</mark>'"
+db.execute(sql)</code></pre></figure>
+          <figure class="fixed"><figcaption>Fixed</figcaption><pre tabindex="0"><code>sql = "SELECT * FROM lamps WHERE name = ?"
+db.execute(sql, [q])</code></pre></figure>
+          <p class="go"><a class="button" href="https://xxxxxxxxxx8.github.io/Web_vulnb/#/sql-injection">Try it in the lab<span class="unseen">: SQL injection</span></a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html">OWASP on preventing it</a></p>
+          <p class="made">CWE-89. In the OWASP Top 10 of 2025 it belongs to A05, injection.</p>
+        </div>
+      </article>
+
+      <article class="bug" id="stored-xss" data-animal="wasp">
+        <div class="case"><img src="bugs/wasp.svg" alt="A slender wasp with an orange belly and a long, thin egg-laying tube." width="240" height="240" loading="lazy"><b>Parasitic wasp</b></div>
+        <div class="words">
+          <h3>Stored cross-site scripting</h3>
+          <p class="why">A parasitic wasp lays her eggs inside another insect and flies off. They hatch later, in the host.</p>
+          <h4>What it does</h4>
+          <p>Somebody leaves a comment with a script in it, and the site keeps it. The script then runs in the browser of everyone who opens the page, with all the rights they have on that site.</p>
+          <h4>How to spot it</h4>
+          <p>Save something harmless, such as &lt;b&gt;hello&lt;/b&gt;, in every field that other people get to see. If it comes back bold, the page takes text for HTML.</p>
+          <h4>How to fix it</h4>
+          <p>Put text into the page as text. Most template engines escape it on their own, so look for the places where that was switched off. A content security policy limits the damage of the one you missed.</p>
+        </div>
+        <div class="fix">
+          <figure class="broken"><figcaption>Broken</figcaption><pre tabindex="0"><code>comment.<mark>innerHTML</mark> = text;</code></pre></figure>
+          <figure class="fixed"><figcaption>Fixed</figcaption><pre tabindex="0"><code>comment.textContent = text;</code></pre></figure>
+          <p class="go"><a class="button" href="https://xxxxxxxxxx8.github.io/Web_vulnb/#/stored-xss">Try it in the lab<span class="unseen">: stored cross-site scripting</span></a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html">OWASP on preventing it</a></p>
+          <p class="made">CWE-79. In the OWASP Top 10 of 2025 it belongs to A05, injection.</p>
+        </div>
+      </article>
+
+      <article class="bug" id="access-control" data-animal="bee">
+        <div class="case"><img src="bugs/bee.svg" alt="A black bee with bright blue spots and smoky wings." width="240" height="240" loading="lazy"><b>Cuckoo bee</b></div>
+        <div class="words">
+          <h3>Broken access control</h3>
+          <p class="why">A cuckoo bee builds no nest. She walks into somebody else's while the owner is out and leaves her egg there.</p>
+          <h4>What it does</h4>
+          <p>You are logged in, and you ask for invoice 1002 instead of 1001. The application checks that the invoice exists, but not that it is yours.</p>
+          <h4>How to spot it</h4>
+          <p>Make two accounts. Log in with the first and ask for things that belong to the second: change the numbers in addresses, forms and API calls. Ids that are hard to guess do not replace the check.</p>
+          <h4>How to fix it</h4>
+          <p>Make the owner part of the question, on the server, every time. Answer 404 for what belongs to somebody else, so nobody learns that it exists.</p>
+        </div>
+        <div class="fix">
+          <figure class="broken"><figcaption>Broken</figcaption><pre tabindex="0"><code>get_object_or_404(Invoice, <mark>id=number</mark>)</code></pre></figure>
+          <figure class="fixed"><figcaption>Fixed</figcaption><pre tabindex="0"><code>get_object_or_404(Invoice, id=number,
+                  owner=request.user)</code></pre></figure>
+          <p class="go"><a class="button" href="https://xxxxxxxxxx8.github.io/Web_vulnb/#/access-control">Try it in the lab<span class="unseen">: broken access control</span></a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html">OWASP on preventing it</a></p>
+          <p class="made">CWE-639, also called IDOR. In the OWASP Top 10 of 2025 it belongs to A01, broken access control.</p>
+        </div>
+      </article>
+
+      <article class="bug" id="path-traversal" data-animal="woodworm">
+        <div class="case"><img src="bugs/woodworm.svg" alt="A pale grub with a brown head in its tunnel through a board." width="240" height="240" loading="lazy"><b>Woodworm</b></div>
+        <div class="words">
+          <h3>Path traversal</h3>
+          <p class="why">A woodworm eats its way from one board into the next. From outside you only see a small, round hole.</p>
+          <h4>What it does</h4>
+          <p>A file name from the visitor contains ../ and climbs out of the folder it should stay in. The download page then hands over settings, keys or source code.</p>
+          <h4>How to spot it</h4>
+          <p>Look for file names in addresses and forms. Put ../ in front of a file that surely exists, and try the encoded form as well: %2e%2e%2f.</p>
+          <h4>How to fix it</h4>
+          <p>Best is no file name at all: take a number and look the file up. If you need names, work out where the path really ends and refuse everything outside the folder.</p>
+        </div>
+        <div class="fix">
+          <figure class="broken"><figcaption>Broken</figcaption><pre tabindex="0"><code>return send_file(FOLDER / <mark>name</mark>)</code></pre></figure>
+          <figure class="fixed"><figcaption>Fixed</figcaption><pre tabindex="0"><code>path = (FOLDER / name).resolve()
+if not path.is_relative_to(FOLDER):
+    abort(404)
+return send_file(path)</code></pre></figure>
+          <p class="go"><a class="button" href="https://xxxxxxxxxx8.github.io/Web_vulnb/#/path-traversal">Try it in the lab<span class="unseen">: path traversal</span></a> <a href="https://owasp.org/www-community/attacks/Path_Traversal">OWASP on preventing it</a></p>
+          <p class="made">CWE-22. In the OWASP Top 10 of 2025 it belongs to A01, broken access control.</p>
+        </div>
+      </article>
+
+      <article class="bug" id="ssrf" data-animal="ant">
+        <div class="case"><img src="bugs/ant.svg" alt="A red ant. A pale stalk with an orange fruit grows out of the back of its head." width="240" height="240" loading="lazy"><b>Steered ant</b></div>
+        <div class="words">
+          <h3>Server-side request forgery</h3>
+          <p class="why">There is a fungus that steers ants. The colony lets the ant pass, because it still looks like one of its own.</p>
+          <h4>What it does</h4>
+          <p>The server opens an address that the visitor picked. It can reach places the visitor cannot, such as internal services or the metadata address in a cloud, and they trust it.</p>
+          <h4>How to spot it</h4>
+          <p>Look at everything that fetches something for you: link previews, webhooks, imports and pictures by address. Give it the address of a server of your own and see who calls.</p>
+          <h4>How to fix it</h4>
+          <p>Only open sites from a short list, and do not follow redirects. If any address must be allowed, check the IP address behind it at the moment of connecting and keep private networks out.</p>
+        </div>
+        <div class="fix">
+          <figure class="broken"><figcaption>Broken</figcaption><pre tabindex="0"><code>page = requests.get(<mark>url</mark>)</code></pre></figure>
+          <figure class="fixed"><figcaption>Fixed</figcaption><pre tabindex="0"><code>where = urlsplit(url)
+if where.hostname not in ALLOWED:
+    abort(400)
+page = requests.get(
+    f"https://{where.hostname}{where.path}",
+    allow_redirects=False, timeout=5)</code></pre></figure>
+          <p class="go"><a class="button" href="https://xxxxxxxxxx8.github.io/Web_vulnb/#/ssrf">Try it in the lab<span class="unseen">: server-side request forgery</span></a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html">OWASP on preventing it</a></p>
+          <p class="made">CWE-918. In the OWASP Top 10 of 2025 it belongs to A01, broken access control.</p>
+        </div>
+      </article>
+
+      <article class="bug" id="mass-assignment" data-animal="tick">
+        <div class="case"><img src="bugs/tick.svg" alt="A tick with a dark shield, holding out its front legs." width="240" height="240" loading="lazy"><b>Tick</b></div>
+        <div class="words">
+          <h3>Mass assignment</h3>
+          <p class="why">A tick waits in the grass, holds on to whatever walks past and rides along unseen. It is no insect: count the legs.</p>
+          <h4>What it does</h4>
+          <p>The form has two fields, and the visitor sends three. The application saves everything it receives, so role=admin rides along into the database.</p>
+          <h4>How to spot it</h4>
+          <p>Read what the server tells you about your own profile. Every field in there that the form does not offer, such as role, owner or price, is worth adding to your next request.</p>
+          <h4>How to fix it</h4>
+          <p>Name the fields a visitor may change, and copy only those. A list of forbidden fields breaks as soon as somebody adds a new one.</p>
+        </div>
+        <div class="fix">
+          <figure class="broken"><figcaption>Broken</figcaption><pre tabindex="0"><code>for name, value in <mark>request.form.items()</mark>:
+    setattr(user, name, value)</code></pre></figure>
+          <figure class="fixed"><figcaption>Fixed</figcaption><pre tabindex="0"><code>for name in ("name", "city"):
+    setattr(user, name, request.form[name])</code></pre></figure>
+          <p class="go"><a class="button" href="https://xxxxxxxxxx8.github.io/Web_vulnb/#/mass-assignment">Try it in the lab<span class="unseen">: mass assignment</span></a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html">OWASP on preventing it</a></p>
+          <p class="made">CWE-915. In the OWASP Top 10 of 2025 it belongs to A08, software or data integrity failures.</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="diary" aria-labelledby="diary-title">
+      <div class="lead">
+        <h2 id="diary-title">Bug diary</h2>
+        <p>Real critical vulnerabilities, one page for every day since 1 January 2023, from the public database of NIST.</p>
+      </div>
+      <div id="diary-here">
+        <p>The calendar needs JavaScript. Every page is also a plain text file, and you can <a href="https://github.com/xxxxxxxxxx8/xxxxxxxxxx8/tree/gh-pages/diary">browse them by year on GitHub</a>.</p>
+      </div>
+      <p class="made">This product uses the NVD API but is not endorsed or certified by the NVD.</p>
+    </section>
+
+    <section id="about" aria-labelledby="about-title">
+      <div class="lead">
+        <h2 id="about-title">About and contact</h2>
+      </div>
+      <div class="frame"><img src="pictures/eyes.svg" alt="The hunter from the front: white hair over two amber eyes, and the red beetle on the screen reflected in them." width="1200" height="340" loading="lazy"></div>
+      <div class="words">
+        <p>I am xxxxxxxxxx8, a bug hunter and penetration tester. My subject is the web: injections, broken access checks and everything else in the field guide.</p>
+        <p>I study at <a href="https://1337.ma">1337</a>, the 42 school in Morocco. Most of my C comes from there: a <a href="https://github.com/xxxxxxxxxx8/Minishell_vtree">small Unix shell</a> made by two, a <a href="https://github.com/xxxxxxxxxx8/ft_irc">chat server</a> made by three, and <a href="https://github.com/xxxxxxxxxx8?tab=repositories">more on GitHub</a>.</p>
+        <p>The best way to reach me is GitHub. For a question, <a href="https://github.com/xxxxxxxxxx8/xxxxxxxxxx8/discussions">start a discussion</a>. If you catch a bug in one of my projects, open an issue there.</p>
+        <p class="go"><a class="button" href="https://github.com/xxxxxxxxxx8">Open my GitHub profile</a> <a href="https://github.com/xxxxxxxxxx8/xxxxxxxxxx8/discussions">Start a discussion</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>This page loads nothing from other sites and keeps no statistics. Its <a href="https://github.com/xxxxxxxxxx8/xxxxxxxxxx8/tree/gh-pages">code is on GitHub</a>. The typefaces are Dela Gothic One, Klee One and M PLUS 1, all under the <a href="fonts/OFL.txt">Open Font Licence</a>.</p>
+  </footer>
+</div>
+</body>
+</html>

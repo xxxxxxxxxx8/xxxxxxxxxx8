@@ -1,0 +1,170 @@
+@font-face { font-family: Title; src: url(../fonts/title.woff2) format("woff2"); font-display: swap }
+@font-face { font-family: Label; src: url(../fonts/label.woff2) format("woff2"); font-display: swap }
+@font-face { font-family: Text; src: url(../fonts/text.woff2) format("woff2"); font-weight: 400 800; font-display: swap }
+@font-face { font-family: Code; src: url(../fonts/code.woff2) format("woff2"); font-display: swap }
+
+/* The colours are the ones of the drawing: violet for the room, blue for the world inside the screen, teal for light. */
+:root {
+  --desk: #0f0c27; --wall: #1b1645; --wall-up: #251e59; --skirting: #322a75; --frame: #43317c; --edge: #7d74d6; --shade: #0b081d;
+  --lining: #c4b2bd; --label: #f4e7c9; --ink: #2c1740; --moon: #fff2cb; --text: #e6e1fb; --soft: #b9b0e6;
+  --light: #25d9c2; --glow: #a6fff0; --neon: #ff2d55; --pink: #ff93a6; --amber: #ffb02e; --deep: #061a2b; --sea: #0a2440;
+  color-scheme: dark; background: var(--desk); color: var(--text); accent-color: var(--light);
+  font: 400 17px/1.6 Text, "Segoe UI", "Noto Sans", system-ui, sans-serif; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scrollbar-color: var(--frame) var(--desk);
+}
+*, ::before, ::after { box-sizing: border-box }
+body, h1, h2, h3, h4, p, ul, figure, pre, fieldset { margin: 0; padding: 0; border: 0 }
+img { display: block; max-width: 100%; height: auto }
+ul { list-style: none }
+a { color: var(--moon); text-decoration: underline 2px var(--light); text-underline-offset: .22em }
+a:hover { color: #fff; text-decoration-color: var(--amber) }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 2px }
+::selection { background: var(--amber); color: var(--ink) }
+[hidden] { display: none !important }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+h1, h2 { font: 400 2.1rem/1.1 Title, Text, sans-serif; color: var(--moon); letter-spacing: -.005em }
+h4 { font-weight: 750; font-size: 1rem; color: var(--moon); margin-top: .9em }
+button, select, input { font: inherit; color: inherit }
+
+.button { display: inline-block; border: 0; padding: .55em 1.1em .5em; background: var(--light); color: var(--deep); font-weight: 750; line-height: 1.35; text-decoration: none; box-shadow: inset 0 -3px 0 #12a797; border-radius: 3px; cursor: pointer }
+.button:hover { background: var(--glow); color: var(--deep); box-shadow: inset 0 -3px 0 #5fd9c8 }
+.button:active { box-shadow: none; padding-bottom: .38em; margin-top: .12em }
+.go { display: flex; flex-wrap: wrap; align-items: center; gap: .6em 1.4em }
+.made { color: var(--soft); font-size: .88rem }
+
+/* The first view */
+#den { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100vh; height: 100svh; min-height: 30rem }
+#view { position: relative; overflow: hidden; container-type: size; background: var(--wall-up) }
+#stage { --w: max(100cqw, 185.186cqh); position: absolute; width: var(--w); aspect-ratio: 1600 / 864; left: calc((100cqw - var(--w)) * .55); top: calc((100cqh - var(--w) * .54) * .36); user-select: none }
+#stage > * { position: absolute; inset: 0; transform-origin: 62.5% 45.602% }
+#stage img { position: absolute; left: 0; top: 0; width: 100% }
+#stage .screen { position: absolute; left: 43.75%; top: 26.852%; width: 37.5%; height: 37.5%; overflow: hidden }
+#stage .prompt { top: auto; bottom: 0 }
+#stage .sign { left: 47.75%; width: 29.5% }
+#stage .tail { left: 20.375%; top: 53.241%; width: 4%; transform-origin: 25% 10% }
+#stage .lids { left: 16%; top: 39.12%; width: 4.5%; opacity: 0 }
+#stage .steam { left: 79.375%; top: 66.898%; width: 3.75% }
+#stage .head { left: 33.75%; top: 18.519%; width: 21.875%; transform-origin: 50.3% 87.8%; transition: transform .5s cubic-bezier(.3, 1.4, .5, 1) }
+.door { cursor: pointer }
+.inside, .inside body { overflow: hidden }
+.inside body { position: fixed; inset: 0 }
+.inside #view { overflow: visible; z-index: 3 }
+.inside #hello { opacity: 0; transition: opacity .3s }
+
+#hello { position: relative; z-index: 2; display: grid; grid-template-columns: auto minmax(20ch, 52ch) auto; justify-content: space-between; align-items: center; gap: .8rem clamp(1.5rem, 4vw, 4rem); padding: 1.3rem max(1.25rem, 4vw) calc(1.4rem + env(safe-area-inset-bottom)); background: var(--desk); border-top: 3px solid #3f3275 }
+#hello h1 { font-size: clamp(2.5rem, 4.7vw, 4.4rem); line-height: 1; white-space: nowrap }
+.ways { display: grid; grid-template-columns: auto auto; justify-content: start; align-items: center; gap: .5rem 1.5rem }
+.ways .button { font-size: 1.1rem }
+.ways a { white-space: nowrap; justify-self: start }
+.ways small { grid-column: 1 / -1; color: var(--soft); font-size: .86rem }
+
+/* The page below it: pictures on the wall of the same room */
+main > section { padding: clamp(2.6rem, 6vw, 5rem) max(1.25rem, 6vw) clamp(3rem, 7vw, 6rem); background: var(--wall); border-top: 10px solid var(--skirting) }
+main > section > * { max-width: 78rem; margin-inline: auto }
+main > section:nth-of-type(even) { background: var(--wall-up) }
+.lead { margin-bottom: clamp(1.8rem, 4vw, 3rem) }
+.lead p { max-width: 60ch; margin-top: .6rem }
+.words > p { max-width: 58ch }
+
+.frame, .case { position: relative; display: block; background: var(--lining); border: solid var(--frame); border-width: 9px; box-shadow: 5px 8px 0 var(--shade); text-decoration: none }
+.frame::before, .case::before { content: ""; position: absolute; inset: -9px -9px auto; height: 3px; background: var(--edge); z-index: 1 }
+.frame::after, .case::after { content: ""; position: absolute; inset: 0 0 auto; height: 6px; background: #150f36; opacity: .4 }
+a.frame:hover, a.case:hover { border-color: #5a44a3 }
+a.frame:hover::before, a.case:hover::before { background: var(--glow) }
+.frame img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 0 }
+
+.wall { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(2.6rem, 5vw, 4.5rem) clamp(1rem, 2.6vw, 2.4rem) }
+.piece { grid-column: span 12; display: grid; align-content: start; row-gap: 0 }
+.piece h3 { position: relative; z-index: 2; justify-self: start; width: fit-content; margin: -1.35rem 0 .9rem 1.4rem; padding: .28em .8em .2em; background: var(--label); color: var(--ink); font: 400 1.45rem/1.3 Label, Text, sans-serif; box-shadow: 2px 3px 0 var(--shade) }
+.piece .made { margin-top: .5rem }
+.piece .go { margin-top: .9rem }
+@media (min-width: 900px) {
+  #eviforge, #web-bug-lab, #push_swap { grid-template-columns: subgrid; align-items: end }
+  :is(#eviforge, #push_swap) .frame { grid-column: 1 / 9 }
+  :is(#eviforge, #push_swap) .words { grid-column: 9 / -1 }
+  :is(#eviforge, #push_swap) h3 { margin: 0 0 1rem -4.2rem }
+  #web-bug-lab .frame { grid-area: 1 / 5 / 2 / -1 }
+  #web-bug-lab .words { grid-area: 1 / 1 / 2 / 5; z-index: 1 }
+  #web-bug-lab h3 { margin: 0 -4.2rem 1rem auto }
+  #paper-trail { grid-column: 1 / 6; align-self: end }
+  #cub3d { grid-column: 6 / -1 }
+  #raycasting { grid-column: 1 / 8 }
+  #so_long { grid-column: 8 / -1; align-self: end }
+}
+
+/* The field guide */
+.drawer { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(9.6rem, 40vw), 1fr)); gap: 1.5rem clamp(.9rem, 1.6vw, 1.4rem); margin-bottom: 1rem }
+.drawer li { display: grid }
+.case { display: grid; grid-template-rows: 1fr auto; padding: 1rem .5rem .7rem; color: var(--ink) }
+.case img { width: min(100%, 15rem); aspect-ratio: 1; margin: auto }
+.case b { justify-self: center; align-self: end; margin-top: .7rem; padding: .3em .7em .2em; background: var(--label); font: 400 1.06rem/1.2 Label, Text, sans-serif; text-align: center }
+.case b + i { justify-self: center; margin-top: .3rem; color: var(--ink); font: 500 .84rem/1.2 Text, sans-serif }
+a.case:hover { color: var(--ink) }
+.bug { display: grid; grid-template-columns: 13.5rem minmax(0, 1fr); gap: 1.4rem clamp(1.4rem, 3vw, 2.6rem); align-items: start; padding-top: 3.4rem; scroll-margin-top: -1.5rem }
+.bug h3 { font: 400 1.7rem/1.15 Title, Text, sans-serif; color: var(--moon) }
+.why { margin-top: .5rem; font-size: 1.08rem; color: var(--moon) }
+.fix { grid-column: 2; min-width: 0 }
+.fix .go { margin-top: 1.2rem }
+.fix .made { margin-top: .6rem }
+@media (min-width: 1150px) { .bug { grid-template-columns: 14rem minmax(0, 1fr) minmax(0, 1.02fr) } .fix { grid-column: 3 } }
+figure { position: relative; background: var(--deep); border-top: 3px solid var(--light) }
+figure + figure { margin-top: 1rem }
+figure.broken { border-color: var(--neon) }
+figcaption { padding: .7rem 1rem 0; font-weight: 750; color: var(--glow) }
+.broken figcaption { color: var(--pink) }
+pre { padding: .5rem 1rem 1rem; overflow-x: auto; color: #dff6f4 }
+code { font: 400 .98rem/1.65 Code, ui-monospace, "DejaVu Sans Mono", monospace; font-variant-ligatures: none }
+mark { position: relative; background: #7a1238; color: #ffe3e8; padding: .1em .18em; margin: 0 -.18em; border-radius: 2px }
+.broken pre { margin-top: -2.35rem; padding-top: 3.35rem }
+.broken figcaption { pointer-events: none }
+mark::after { content: ""; position: absolute; left: calc(50% - 1.4rem); bottom: 92%; width: 2.8rem; height: 2.8rem; background: center / contain no-repeat; transform-origin: 50% 100% }
+[data-animal=mosquito] mark::after { background-image: url(../bugs/mosquito.svg); transform: rotate(180deg); transform-origin: 50% 50% }
+[data-animal=wasp] mark::after { background-image: url(../bugs/wasp.svg) }
+[data-animal=bee] mark::after { background-image: url(../bugs/bee.svg); transform: rotate(158deg); transform-origin: 50% 50% }
+[data-animal=woodworm] mark::after { background-image: url(../bugs/grub.svg) }
+[data-animal=ant] mark::after { background-image: url(../bugs/ant.svg); transform: rotate(200deg); transform-origin: 50% 50% }
+[data-animal=tick] mark::after { background-image: url(../bugs/tick.svg); transform: rotate(180deg); transform-origin: 50% 50% }
+
+#about .words { display: grid; gap: 1rem }
+#about .go { margin-top: .4rem }
+#about .frame { margin-bottom: 1.8rem }
+#about .frame img { aspect-ratio: 1200 / 340; object-position: 50% 50% }
+@media (min-width: 900px) {
+  #about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); column-gap: clamp(2rem, 5vw, 4.5rem); align-items: center }
+  #about .lead { grid-column: 1 / -1; width: 100% }
+  #about .frame { grid-area: 2 / 2; margin: 0; width: 100% }
+  #about .frame img { aspect-ratio: 16 / 9 }
+}
+footer { padding: 1.6rem max(1.25rem, 6vw) 2.2rem; color: var(--soft); font-size: .9rem }
+footer p { max-width: 78rem; margin-inline: auto }
+
+@media (max-width: 1150px) {
+  #hello { grid-template-columns: auto minmax(0, 1fr); justify-content: start; padding-block: 1rem calc(1.1rem + env(safe-area-inset-bottom)) }
+  .ways { grid-column: 2 }
+  #hello h1 { grid-row: span 2 }
+}
+@media (max-width: 700px) {
+  :root { font-size: 16.5px }
+  #hello { grid-template-columns: minmax(0, 1fr); gap: .55rem }
+  #hello h1 { grid-row: auto; font-size: 2.6rem }
+  .ways { grid-column: 1; display: flex; flex-wrap: wrap; gap: .7rem 1.3rem }
+  .ways small { display: none }
+  .bug { grid-template-columns: minmax(0, 1fr) }
+  .bug > .case { width: 11.5rem }
+  .fix { grid-column: 1 }
+  .drawer { grid-template-columns: 1fr 1fr }
+}
+
+/* Small signs of life. They stop with one switch and never start for people who asked for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.still) { scroll-behavior: smooth }
+  html:not(.still) .sign { animation: flicker 11s 1s infinite }
+  html:not(.still) .tail { animation: swing 3.4s ease-in-out infinite alternate }
+  html:not(.still) .lids { animation: blink 7s 2s infinite }
+  html:not(.still) .steam { animation: rise 5s ease-in-out infinite }
+  html:not(.still) .door:hover .head, html:not(.still) #den:has(#enter:is(:hover, :focus-visible)) .head { transform: rotate(3deg) translateX(.8%) }
+}
+.still *, .still ::before, .still ::after { animation: none !important; transition: none !important }
+@keyframes flicker { 0%, 2.4%, 4%, 6.4%, 100% { opacity: 1 } 1.2%, 5% { opacity: .35 } 3% { opacity: .75 } }
+@keyframes swing { from { transform: rotate(5deg) } to { transform: rotate(-7deg) } }
+@keyframes blink { 0%, 2.4%, 100% { opacity: 0 } .4%, 1.9% { opacity: 1 } }
+@keyframes rise { 0%, 100% { transform: translateY(3%) scaleY(.96); opacity: .7 } 50% { transform: translateY(-3%) scaleY(1.04); opacity: 1 } }

@@ -1,0 +1,168 @@
+/* The world inside the screen. Everything here is drawn over the board with the red beetle. */
+#computer { --tile: #143e50; --line: #1f5a70; position: fixed; inset: 0; z-index: 10; overflow: hidden; container-type: size; background: var(--sea); display: grid; grid-template-rows: minmax(0, 1fr) auto }
+#computer > * { grid-column: 1 }
+.wallpaper { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; user-select: none; pointer-events: none }
+.sinking { --w: max(100cqw, 185.186cqh); position: absolute; width: var(--w); max-width: none; left: calc((100cqw - var(--w)) / 2); bottom: calc((100cqh - var(--w) * .54) / 2); transform: translateY(140%); visibility: hidden }
+.field { position: absolute; inset: 0 0 3.2rem; overflow: hidden }
+
+.programs { position: absolute; inset: 0 auto 3.2rem 0; pointer-events: none }
+.programs ul { display: flex; flex-flow: column wrap; align-content: start; gap: .5rem; height: 100%; padding: 1.1rem .9rem }
+.programs a { pointer-events: auto; display: grid; justify-items: center; gap: .3rem; width: 7.2rem; padding: .45rem .2rem .4rem; text-decoration: none; border-radius: 4px }
+.programs img { width: 4.5rem; height: 4.5rem }
+.programs span { padding: .22em .6em .1em; background: var(--label); color: var(--ink); font: 400 1rem/1.25 Label, Text, sans-serif; text-align: center }
+.programs a:hover span { background: #fff }
+.programs a:hover img { transform: translateY(-3px) }
+
+.windows { position: relative; pointer-events: none }
+.window { pointer-events: auto; position: absolute; display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 20rem; min-height: 12rem; background: var(--deep); border: 2px solid var(--line); box-shadow: 7px 10px 0 rgb(2 10 20 / .72); resize: both; overflow: hidden }
+.window.front { border-color: var(--light) }
+.window:focus { outline: none }
+.window:focus-visible .name { outline: 3px solid var(--amber); outline-offset: 1px }
+.window > header { display: flex; align-items: start; gap: .35rem; min-height: 2.9rem; padding: 0 .45rem 0 .9rem; background: var(--sea); touch-action: none; cursor: grab; user-select: none }
+.window > header.held { cursor: grabbing }
+.name { display: flex; align-items: center; gap: .55rem; margin-right: auto; min-width: 0; padding: .5rem .95rem .3rem .5rem; background: #cdbf9f; color: var(--ink) }
+.front .name { background: var(--label) }
+.name h2 { font: 400 1.16rem/1.25 Label, Text, sans-serif; color: inherit; letter-spacing: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.pin { flex: none; width: 1.5rem; height: 1.5rem; padding: 0; border: 0; background: none; cursor: inherit; position: relative; border-radius: 50% }
+.pin::before { content: ""; position: absolute; inset: .33rem; border-radius: 50%; background: radial-gradient(circle at 36% 32%, #ffd3da 0 22%, var(--neon) 24% 62%, #a81843 64%); box-shadow: 2px 3px 0 rgb(44 23 64 / .35) }
+.window > header > button { flex: none; width: 2.3rem; height: 2.3rem; margin-top: .3rem; border: 0; background: none; border-radius: 3px; cursor: pointer; position: relative }
+.window > header > button::before, .close::after { content: ""; position: absolute; left: 50%; top: 50%; width: 1rem; height: 2px; margin: -1px 0 0 -.5rem; background: var(--glow) }
+.close::before { transform: rotate(45deg) }
+.close::after { transform: rotate(-45deg) }
+.less::before { margin-top: .3rem !important }
+.window > header > .less:hover { background: var(--line) }
+.window > header > .close:hover { background: #b3163c }
+.window > header > .back { display: none }
+.body { overflow: auto; container: body / inline-size; overscroll-behavior: contain; scrollbar-color: var(--line) var(--deep) }
+.trouble { display: grid; justify-items: start; gap: 1rem; padding: 2rem }
+
+.strip { grid-row: 2; position: relative; z-index: 2; display: flex; align-items: stretch; gap: .25rem; min-height: 3.2rem; padding: 0 .5rem env(safe-area-inset-bottom); background: var(--deep); border-top: 2px solid var(--line); font-size: .95rem }
+.strip a, .strip button { display: flex; align-items: center; padding: 0 .9rem; border: 0; background: none; color: #d6f3f0; text-decoration: none; white-space: nowrap; cursor: pointer }
+.strip a:hover, .strip button:hover { background: var(--tile); color: #fff }
+.strip .leave { color: var(--deep); background: var(--light); font-weight: 750; margin: .45rem .5rem .45rem 0; border-radius: 3px }
+.strip .leave:hover { background: var(--glow); color: var(--deep) }
+.tasks { display: flex; gap: .25rem; flex: 1; min-width: 0; overflow: hidden }
+.tasks li { display: flex; min-width: 0 }
+.tasks button { min-width: 0; overflow: hidden; text-overflow: ellipsis; border-bottom: 3px solid transparent; padding-top: 3px }
+.tasks button[aria-pressed=true] { background: var(--tile); border-color: var(--light) }
+.ask { font-family: Code, monospace; color: var(--glow) !important }
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.still) .arriving .sinking { visibility: visible; animation: sink .55s .05s ease-in both }
+  html:not(.still) .arriving .strip { animation: up .4s .35s ease-out backwards }
+  html:not(.still) .arriving .programs li { animation: drop .3s ease-out backwards; animation-delay: calc(.12s + var(--turn, 0) * .06s) }
+  .programs li:nth-child(2) { --turn: 1 } .programs li:nth-child(3) { --turn: 2 } .programs li:nth-child(4) { --turn: 3 } .programs li:nth-child(5) { --turn: 4 }
+}
+@keyframes sink { from { transform: none } to { transform: translateY(140%) } }
+@keyframes up { from { transform: translateY(100%) } }
+@keyframes drop { from { opacity: 0; transform: translateY(-12px) } }
+
+/* Work */
+.projects { display: grid; grid-template-columns: 16.5rem minmax(0, 1fr); height: 100% }
+.projects > ul { padding: .7rem 0; overflow: auto; background: #08203a }
+.projects > ul button { position: relative; display: grid; grid-template-columns: 4.6rem 1fr; align-items: center; gap: .1rem .8rem; width: 100%; padding: .5rem .9rem; border: 0; background: none; text-align: left; cursor: pointer }
+.projects > ul button:hover { background: #0d2f4c }
+.projects > ul button[aria-current=true] { background: var(--tile) }
+.projects > ul button[aria-current=true]::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--light) }
+.projects > ul img { grid-row: span 2; width: 100%; aspect-ratio: 16 / 10; object-fit: cover }
+.projects > ul b { align-self: end; font-weight: 750; line-height: 1.2; color: var(--moon) }
+.projects > ul small { align-self: start; font-size: .8rem; line-height: 1.3; color: #b4d3da }
+.shown { overflow: auto; padding: 1.2rem 1.6rem 1.4rem 1.5rem }
+.shown .piece { display: none }
+.shown .piece.on { display: grid; height: 100%; grid-template-rows: minmax(8.5rem, 1fr) auto }
+.shown .piece h3 { margin: -1.2rem 0 .8rem 1.2rem }
+.shown .frame { --frame: #1f5a70; --edge: #4f9fb4; border-width: 7px }
+.shown .frame::before { inset: -7px -7px auto }
+.shown .frame { min-height: 0; max-height: 32rem }
+.shown .frame img { height: 100%; aspect-ratio: auto; position: absolute; inset: 0 }
+.shown .words > p { max-width: 64ch }
+.shown .made { color: #a9cbd3 }
+@container body (max-width: 700px) {
+  .projects { display: block; height: auto }
+  .projects > ul { display: none }
+  .shown .piece, .shown .piece.on { display: grid; height: auto; grid-template-rows: none }
+  .shown .frame { max-height: none }
+  .shown .frame img { position: static; height: auto; aspect-ratio: 16 / 10 }
+  .shown .piece + .piece { margin-top: 2.6rem }
+  .shown { padding: 1.1rem 1.1rem 2.4rem }
+}
+
+/* Field guide */
+.window.guide .drawer { padding: 1.2rem 1.5rem 1.6rem; margin: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem 1.3rem }
+.window.guide .drawer img { width: min(100%, 8.2rem) }
+.caught { position: absolute; right: .5rem; top: .6rem; z-index: 2; padding: .2em .5em .1em; background: var(--amber); color: var(--ink); font: 400 .84rem/1.2 Label, Text, sans-serif }
+.window.guide .intro { padding: 1.2rem 1.5rem 0; max-width: 70ch }
+.card { padding: 1rem 1.5rem 1.8rem }
+.card > nav { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 1rem }
+.card .bug { padding: 0; grid-template-columns: 12.5rem minmax(0, 1fr) minmax(0, 1.05fr); gap: 1.2rem 1.7rem }
+.card .fix { grid-column: 3 }
+.card figure { background: #030f1b }
+.card .made { color: #a9cbd3 }
+@container body (max-width: 900px) { .card .bug { grid-template-columns: 11rem minmax(0, 1fr) } .card .fix { grid-column: 2 } }
+@container body (max-width: 620px) {
+  .window.guide .drawer { grid-template-columns: 1fr 1fr; padding: 1.1rem 1rem 1.8rem; gap: 1.2rem .8rem }
+  .card { padding: 1rem 1rem 2rem }
+  .card .bug { grid-template-columns: minmax(0, 1fr) }
+  .card .bug > .case { width: 11rem }
+  .card .fix { grid-column: 1 }
+}
+
+/* About */
+.window.about .portrait { width: 100%; height: auto; display: block }
+.window.about .words { display: grid; gap: .9rem; padding: 1.3rem 1.6rem 1.8rem }
+
+.window .birthday select { border-color: #3a8599; background: #030f1b }
+
+/* Demos */
+.window.play .body { overflow: hidden; display: grid; grid-template-rows: auto minmax(0, 1fr) }
+.window.play .body > p { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; padding: .5rem .95rem .6rem; font-size: .93rem }
+.window.play iframe { width: 100%; height: 100%; border: 0; background: #000 }
+
+@media (min-width: 760px) and (max-height: 790px) { .programs ul { gap: .15rem; padding-block: .6rem } .programs img { width: 3.8rem; height: 3.8rem } }
+
+/* On a phone every window is a sheet that fills the screen. */
+@media (max-width: 759px) {
+  .programs { inset: 0 0 3.2rem }
+  .programs ul { flex-flow: row wrap; justify-content: center; align-content: start; gap: .8rem 1rem; padding: 1.5rem .8rem }
+  .programs a { width: 8.8rem }
+  .programs img { width: 5rem; height: 5rem }
+  .windows { position: absolute; inset: 0; z-index: 5 }
+  .window { inset: 0 !important; width: 100% !important; height: 100% !important; min-width: 0; border: 0; box-shadow: none; resize: none }
+  .window:not(.front), .home .window { display: none }
+  .window > header { cursor: auto; align-items: center; padding: 0 .8rem 0 0; min-height: 3.2rem; border-bottom: 2px solid var(--line); touch-action: auto }
+  .window > header .pin, .window > header > .less, .window > header > .close { display: none }
+  .window > header > .back { display: block; width: auto; height: 2.75rem; margin: 0 auto 0 0; padding: 0 .9rem 0 1.9rem; color: var(--glow); font-weight: 750; white-space: nowrap }
+  .window > header > .back::before { left: 1.25rem; top: 50%; width: .62rem; height: .62rem; margin: -.31rem 0 0 -.31rem; background: none; border: solid var(--glow); border-width: 0 0 2.5px 2.5px; transform: rotate(45deg) }
+  .name { margin: 0; align-self: start; padding: .6rem .9rem .35rem }
+  .body { padding-bottom: env(safe-area-inset-bottom) }
+  .strip .ask, .strip .today, .strip .tasks { display: none }
+  .strip { justify-content: space-between }
+}
+@media (min-width: 760px) and (max-width: 1240px) { .strip .ask { display: none } }
+@media (min-width: 760px) and (max-width: 980px) { .strip .today { display: none } }
+
+/* Terminal */
+.window.terminal .body { background: #030f1b }
+.shell { min-height: 100%; padding: .9rem 1.1rem 1.1rem; font: 400 .98rem/1.62 Code, ui-monospace, "DejaVu Sans Mono", monospace; color: #d3efeb; cursor: text }
+.shell p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere }
+.shell p + p { margin-top: .16rem }
+.shell pre { margin: .55rem 0; padding: .7rem .95rem; border-left: 3px solid var(--amber); background: var(--deep) }
+.shell button { padding: 0; border: 0; background: none; font: inherit; color: var(--glow); text-decoration: underline 1px #2f8f88; text-underline-offset: .22em; cursor: pointer; text-align: left }
+.shell button:hover { color: #fff; text-decoration-color: var(--amber) }
+.shell a { color: var(--glow); text-decoration-thickness: 1px }
+.shell .typed { color: #8fb7bd }
+.shell .pair { display: grid; grid-template-columns: minmax(18ch, max-content) minmax(0, 1fr); gap: 0 2ch }
+.shell .what { color: #a9cbd3 }
+@container body (max-width: 620px) { .shell .pair { grid-template-columns: none } .shell .what { padding: 0 0 .35rem 2ch } }
+.shell .right { color: var(--light) } .shell .wrong { color: var(--pink) }
+.answers { display: flex; flex-wrap: wrap; gap: .2rem 1.6rem; margin: .2rem 0 .3rem }
+.shell form { display: flex; margin-top: .3rem }
+.shell form span { white-space: pre; color: var(--light) }
+.shell input { flex: 1; min-width: 0; padding: 0; border: 0; background: none; color: #fff; font: inherit; caret-color: var(--light); outline: none }
+.shell form:focus-within { box-shadow: -.55rem 0 0 -.3rem var(--amber) }
+@media (max-width: 759px) { .shell input { font-size: 16px } }
+
+/* Bugs on the loose */
+.loose { position: absolute; left: 0; top: 0; width: 176px; height: 176px; border-radius: 50%; cursor: pointer; touch-action: manipulation; will-change: transform }
+.hole { position: absolute; left: 0; top: 0; width: 34px; height: 30px; background: #04121f; border: 4px solid #0d2f4c; border-radius: 50%; box-shadow: 0 3px 0 #2a7f92 }
+.label { position: absolute; left: 0; top: 0; padding: .3em .8em .2em; background: var(--label); color: var(--ink); font: 400 1.1rem/1.25 Label, Text, sans-serif; white-space: nowrap }
