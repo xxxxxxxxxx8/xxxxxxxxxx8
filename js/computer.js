@@ -133,8 +133,10 @@ function build(key, app) {
   item.frame.style.height = `${height}px`;
   area.append(item.frame);
   tasks.append(item.task);
-  const left = Math.min(132, Math.max(12, area.clientWidth - width - 12));
-  place(item, left + Math.max(0, (area.clientWidth - left - width) / 2) + step, Math.max(12, (area.clientHeight - height) / 2.6) + step * 0.8);
+  // Every new window lies a little lower and further right than the last one, as long as there is room.
+  const [right, bottom] = [area.clientWidth - width - 12, area.clientHeight - height - 12];
+  const left = Math.min(132, Math.max(12, right));
+  place(item, Math.min(right, left + Math.max(0, (area.clientWidth - left - width) / 2) + step), Math.min(bottom, Math.max(12, (area.clientHeight - height) / 2.6) + step * 0.8));
   if (!calm()) item.frame.animate([{ opacity: 0, transform: 'translateY(14px) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 170, easing: 'ease-out' });
   return item;
 }
